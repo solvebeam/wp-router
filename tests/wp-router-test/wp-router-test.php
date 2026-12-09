@@ -151,6 +151,33 @@ Plugin::router()->setup();
 			)
 		);
 
+		/**
+		 * Routes with non-ASCII characters in the route definition itself.
+		 * Browsers send these percent-encoded as UTF-8 bytes.
+		 */
+		$router->add_route(
+			new Route(
+				method: 'GET',
+				route: 'café',
+				permission_callback: '__return_true',
+				request_callback: fn() => Plugin::template( 'search', 'Café' ),
+				name: 'cafe',
+			)
+		);
+
+		$router->add_route(
+			new Route(
+				method: 'GET',
+				route: '🎉/{term}',
+				permission_callback: '__return_true',
+				request_callback: fn( Request $request ) => Plugin::template(
+					'search',
+					\sprintf( '🎉 %s', (string) $request->route_parameter( 'term' ) )
+				),
+				name: 'party',
+			)
+		);
+
 		$router->add_route(
 			new Route(
 				method: 'GET',
