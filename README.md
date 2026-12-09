@@ -12,6 +12,7 @@ Lightweight router for custom URLs in WordPress plugins, such as `/year-end-reco
   - [Mozart](#mozart)
   - [PHP-Scoper](#php-scoper)
   - [WP-Scoper](#wp-scoper)
+- [Development](#development)
 - [Links](#links)
 
 ## Requirements
@@ -71,21 +72,31 @@ $router->add_route(
 
 ### Flush the rewrite rules
 
-The router adds its rewrite rule on `init`, but WordPress only uses it after the rewrite rules are flushed. Flush them on plugin activation, and again whenever the base changes, for example when the base is translated:
+The router adds its rewrite rule on `init`, but WordPress only uses it after the rewrite rules are flushed. The rewrite rules are stored in the database, so flush them where the plugin upgrades its database, for example together with its custom tables and `dbDelta()`. Compare a version option with the plugin's database version and upgrade when they differ:
 
 ```php
 \register_activation_hook( __FILE__, function () {
-	\update_option( 'acme_flush_rewrite_rules', true );
+	\delete_option( 'acme_db_version' );
 } );
 
 \add_action( 'init', function () {
-	if ( \get_option( 'acme_flush_rewrite_rules' ) ) {
-		\flush_rewrite_rules();
+	$db_version = '1.0.0';
 
-		\delete_option( 'acme_flush_rewrite_rules' );
+	if ( \get_option( 'acme_db_version' ) === $db_version ) {
+		return;
 	}
+
+	// \dbDelta( … ) for custom tables, if any.
+
+	\flush_rewrite_rules();
+
+	\update_option( 'acme_db_version', $db_version );
 }, 20 );
 ```
+
+- Priority `20` runs after the router has added its rewrite rule on `init`.
+- The activation hook clears the version, so the next request flushes the rules. While the plugin is inactive its rewrite rule isn't registered, so any flush in that time, for example saving the permalink settings, removes it from the database. Flushing in the activation hook itself doesn't work: at that point `init` has already run without the router's rewrite rule.
+- Change the version whenever the rewrite rule changes, for example a new base. If the base is translated, include it in the compared value, such as `$db_version . '-' . $base`, so a language switch flushes the rules too.
 
 ### Handle requests
 
@@ -386,6 +397,20 @@ Notes:
 - `update_call_sites` defaults to `true`, so WP-Scoper rewrites the `use` statements in your own `src/` code. Set it to `false` to keep your source as it is.
 - The README suggests committing the prefixed directory and ignoring `vendor/`.
 - Try a configuration with `composer wp-scope --dry-run` first.
+
+## Development
+
+The repository contains a test plugin in [`tests/wp-router-test/`](tests/wp-router-test/) with example routes for every feature: route parameters, URL encoding, permission callbacks, `GET` and `POST` on the same path, JSON, redirects and the query var fallback. Run it with [`@wordpress/env`](https://www.npmjs.com/package/@wordpress/env), which needs Docker:
+
+```bash
+composer install
+npm install
+npm run start
+```
+
+`wp-env` mounts the repository as `wp-content/plugins/wp-router` and activates the test plugin, which loads the library from `vendor/autoload.php`. Open http://localhost:8890/wp-router-test/ for an overview of the routes, and log in at http://localhost:8890/wp-admin/ with `admin` / `password` for the admin-only route. Changes to the library are live without a restart.
+
+Run WP-CLI in the environment with `npm run wp-env run cli wp …`, and stop it with `npm run stop`.
 
 ## Links
 

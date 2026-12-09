@@ -1,0 +1,13 @@
+{
+	"private": true,
+	"description": "Development environment for solvebeam/wp-router.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"start": "wp-env start",
+		"stop": "wp-env stop",
+		"wp-env": "wp-env"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.3.0"
+	}
+}
