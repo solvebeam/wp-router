@@ -13,7 +13,7 @@ Lightweight router for custom URLs in WordPress plugins, such as `/year-end-reco
   - [PHP-Scoper](#php-scoper)
   - [WP-Scoper](#wp-scoper)
 - [Development](#development)
-- [Links](#links)
+- [Alternatives](#alternatives)
 
 ## Requirements
 
@@ -412,10 +412,26 @@ npm run start
 
 Run WP-CLI in the environment with `npm run wp-env run cli wp …`, and stop it with `npm run stop`.
 
-## Links
+## Alternatives
 
-- https://github.com/smarteist/wordpress-router
-- https://github.com/thelevicole/wp-router
-- https://github.com/lucatume/wp-routes
-- https://github.com/jasonagnew/wp-router
-- https://github.com/sformisano/jetrouter
+Other routers for custom URLs in WordPress:
+
+- [smarteist/wordpress-router](https://github.com/smarteist/wordpress-router) (`hexbit/router`): Laravel-style static router built on AltoRouter and Symfony HttpFoundation, with route groups, controllers and virtual pages.
+- [thelevicole/wp-router](https://github.com/thelevicole/wp-router): WordPress plugin with global helper functions like `wp_router_get()`, a capability option per route, an admin panel and Yoast SEO support.
+- [jasonagnew/wp-router](https://github.com/jasonagnew/wp-router): WordPress plugin with a global `$wp_router`, named routes, controllers and middleware, on top of WordPress rewrite rules.
+- [sformisano/jetrouter](https://github.com/sformisano/jetrouter): regular expression based router with reverse routing, optional parameters and JSON or HTML output. Archived.
+- [lucatume/wp-routes](https://web.archive.org/web/2025/https://github.com/lucatume/wp-routes): WordPress plugin that bundles a PHP 5.2 port of klein.php. No longer on GitHub.
+
+### Comparison
+
+| | WordPress Router | smarteist | thelevicole | jasonagnew | JetRouter |
+| --- | --- | --- | --- | --- | --- |
+| Distribution | Composer library | Composer library | WordPress plugin | WordPress plugin | WordPress plugin, Composer library |
+| Runtime dependencies | none | AltoRouter, Symfony HttpFoundation | none | Guzzle | none |
+| Matches the request on | `request` | `wp_loaded` | `init` | `parse_request` | `wp_loaded` |
+| WordPress rewrite rules and query vars | ✅ | ❌ | ❌ | ✅ | ❌ |
+| Named routes and URL generation | ✅ | ✅ | ❌ | ✅ | ✅ |
+| Permission check | ✅ permission callback | ❌ | ✅ capability | ✅ middleware | ❌ |
+| Global state | none, one instance per plugin | static class | global functions | global `$wp_router` | none |
+| PHP | 8.2+ | 7.2+ | 7.2+ | – | – |
+| Last change | active | 2021 | 2020 | 2017 | 2023, archived |
