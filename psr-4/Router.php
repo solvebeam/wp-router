@@ -128,7 +128,13 @@ final class Router {
 			];
 		}
 
-		return $query_vars;
+		/**
+		 * The route query var is set, but no route matches. The `error`
+		 * query var makes WordPress respond with its 404 template.
+		 */
+		return [
+			'error' => '404',
+		];
 	}
 
 	/**

@@ -139,7 +139,7 @@ Without pretty permalinks or without a base, the router falls back to `https://e
 | --- | --- |
 | `init` | Adds the rewrite rule for the base, if there is one. |
 | `query_vars` | Registers the query var. |
-| `request` | Matches the route for the HTTP method. On a match it removes all other query vars, so public query vars like `year` or `page` don't turn the main query into an archive. |
+| `request` | Matches the route for the HTTP method. On a match it removes all other query vars, so public query vars like `year` or `page` don't turn the main query into an archive. Without a match it sets the `error` query var to `404`, so WordPress responds with its 404 template. |
 | `template_redirect` | Checks the permission callback and calls the request callback. |
 
 Route patterns use `{name}` placeholders. Each placeholder matches one path segment (`[^/]+`).

@@ -20,7 +20,7 @@ $wp_router_test_links = [
 	'JSON response'                           => $wp_router_test_router->url( 'json', [ 'id' => 7 ] ),
 	'Redirect back to this page'              => $wp_router_test_router->url( 'redirect' ),
 	'Query var fallback'                      => \add_query_arg( 'wp_router_test_route', 'items/42', \home_url( '/' ) ),
-	'Unknown route (no match)'                => \home_url( '/wp-router-test/does-not-exist/' ),
+	'Unknown route (404)'                     => \home_url( '/wp-router-test/does-not-exist/' ),
 ];
 
 require __DIR__ . '/header.php';
