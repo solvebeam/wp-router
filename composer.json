@@ -1,0 +1,55 @@
+{
+	"name": "solvebeam/wp-router",
+	"description": "Lightweight router for custom URLs in WordPress plugins, built on rewrite rules, query vars and template_redirect.",
+	"type": "library",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"router",
+		"routing",
+		"rewrite"
+	],
+	"autoload": {
+		"psr-4": {
+			"SolveBeam\\WordPressRouter\\": "psr-4/"
+		}
+	},
+	"authors": [
+		{
+			"name": "SolveBeam",
+			"email": "info@solvebeam.com",
+			"homepage": "https://www.solvebeam.com/",
+			"role": "Developer"
+		},
+		{
+			"name": "Remco Tolsma",
+			"email": "info@remcotolsma.nl",
+			"homepage": "https://www.remcotolsma.nl/",
+			"role": "Developer"
+		}
+	],
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
+		},
+		"platform": {
+			"php": "8.3"
+		},
+		"sort-packages": true
+	},
+	"require": {
+		"php": ">=8.2"
+	},
+	"require-dev": {
+		"phpstan/extension-installer": "^1.4",
+		"phpstan/phpstan": "^2.3",
+		"pronamic/wp-coding-standards": "^2.5",
+		"szepeviktor/phpstan-wordpress": "^2.0"
+	},
+	"scripts": {
+		"phpcs": "vendor/bin/phpcs",
+		"phpcbf": "vendor/bin/phpcbf",
+		"phpstan": "vendor/bin/phpstan analyse --memory-limit=-1"
+	}
+}

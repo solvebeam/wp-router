@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<ruleset name="WordPress Router">
+	<file>.</file>
+
+	<exclude-pattern type="relative">^vendor/*</exclude-pattern>
+
+	<rule ref="PronamicWP" />
+</ruleset>
