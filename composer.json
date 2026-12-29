@@ -44,7 +44,7 @@
 	"require-dev": {
 		"phpstan/extension-installer": "^1.4",
 		"phpstan/phpstan": "^2.3",
-		"pronamic/wp-coding-standards": "^2.5",
+		"solvebeam/wp-coding-standards": "^2.0.1",
 		"szepeviktor/phpstan-wordpress": "^2.0"
 	},
 	"scripts": {
